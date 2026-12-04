@@ -1,0 +1,23 @@
+# macOS system files
+.DS_Store
+.AppleDouble
+.LSOverride
+Icon?
+
+# Editor & IDE files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Temporary & log files
+*.tmp
+*.temp
+*.log
+
+# Build & dependency artifacts
+node_modules/
+dist/
+build/
+.cache/

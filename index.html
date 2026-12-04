@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Fashionista — Modern responsive e-commerce fashion storefront with curated men's, women's, and accessories collections priced in Indian Rupees (₹).">
+  <title>Fashionista — Modern Fashion Store (INR ₹)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Accessibility Skip Link -->
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <!-- Header & Navigation -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#main-content" class="brand-logo" aria-label="Fashionista Home">
+        <span class="brand-mark" aria-hidden="true">F</span>
+        <span class="brand-text">FASHIONISTA</span>
+      </a>
+
+      <form class="search-form" role="search" action="#products" method="get">
+        <label for="search-input" class="sr-only">Search for products</label>
+        <input
+          id="search-input"
+          name="q"
+          type="search"
+          placeholder="Search for products..."
+          required
+        >
+        <button type="submit" class="search-btn" aria-label="Search products">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+        </button>
+      </form>
+
+      <nav class="primary-nav" aria-label="Primary Navigation">
+        <ul class="nav-list">
+          <li><a href="#categories">Categories</a></li>
+          <li><a href="#products">Products</a></li>
+          <li><a href="#featured-detail">Featured</a></li>
+          <li><a href="#reviews">Reviews</a></li>
+          <li><a href="#newsletter">Subscribe</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <a href="#featured-detail" class="icon-btn" aria-label="Shopping Cart (2 items)">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="9" cy="21" r="1"></circle>
+            <circle cx="20" cy="21" r="1"></circle>
+            <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+          </svg>
+          <span class="cart-badge" aria-hidden="true">2</span>
+        </a>
+        <a href="#newsletter" class="icon-btn" aria-label="User Account">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+            <circle cx="12" cy="7" r="4"></circle>
+          </svg>
+        </a>
+        <a href="#newsletter" class="btn-login">Login</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- Hero Banner -->
+    <section class="hero" aria-labelledby="hero-heading">
+      <div class="hero-media">
+        <img
+          src="images/hero-banner.jpg"
+          alt="Minimalist fashion boutique clothing rack with curated summer shirts, jackets, and dresses"
+          class="hero-img"
+        >
+        <div class="hero-overlay" aria-hidden="true"></div>
+      </div>
+      <div class="container hero-content">
+        <div class="hero-copy">
+          <span class="hero-eyebrow">New Season Collection</span>
+          <h1 id="hero-heading">Summer Sale is Here!</h1>
+          <p class="hero-subtitle">
+            Up to 50% off on selected styles starting at &#8377;799. Refresh your wardrobe with the latest trends.
+          </p>
+          <a href="#products" class="btn-hero">Shop Now</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Flash Sale Ticker -->
+    <section class="flash-sale" aria-label="Limited Time Flash Sale">
+      <div class="container flash-sale-inner">
+        <span class="flash-label">&#9889; Flash Sale: Extra 20% OFF on orders above &#8377;1,999! Ends in</span>
+        <div class="countdown" aria-label="2 hours 15 minutes 42 seconds remaining">
+          <span class="time-box">02</span>
+          <span class="time-sep" aria-hidden="true">:</span>
+          <span class="time-box">15</span>
+          <span class="time-sep" aria-hidden="true">:</span>
+          <span class="time-box">42</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Storefront: Filter Sidebar + Categories + Product Grid -->
+    <section id="shop" class="shop-section" aria-label="Product Catalog and Filters">
+      <div class="container shop-layout">
+        <!-- Filter Sidebar -->
+        <aside class="filters-sidebar" aria-labelledby="filters-heading">
+          <div class="filters-header">
+            <h2 id="filters-heading">Filters</h2>
+            <a href="#shop" class="filters-reset">Reset</a>
+          </div>
+
+          <form class="filters-form" action="#products" method="get">
+            <fieldset class="filter-group">
+              <legend>Category</legend>
+              <label class="filter-option">
+                <input type="checkbox" name="category" value="men" checked>
+                <span>Men</span>
+              </label>
+              <label class="filter-option">
+                <input type="checkbox" name="category" value="women" checked>
+                <span>Women</span>
+              </label>
+              <label class="filter-option">
+                <input type="checkbox" name="category" value="accessories">
+                <span>Accessories</span>
+              </label>
+            </fieldset>
+
+            <fieldset class="filter-group">
+              <legend>Price (INR)</legend>
+              <label class="filter-option">
+                <input type="checkbox" name="price" value="under-999">
+                <span>Under &#8377;999</span>
+              </label>
+              <label class="filter-option">
+                <input type="checkbox" name="price" value="1000-2999" checked>
+                <span>&#8377;1,000 &ndash; &#8377;2,999</span>
+              </label>
+              <label class="filter-option">
+                <input type="checkbox" name="price" value="3000-plus">
+                <span>&#8377;3,000+</span>
+              </label>
+            </fieldset>
+
+            <fieldset class="filter-group">
+              <legend>Color</legend>
+              <label class="filter-option">
+                <input type="checkbox" name="color" value="black">
+                <span class="swatch swatch-black" aria-hidden="true"></span>
+                <span>Black</span>
+              </label>
+              <label class="filter-option">
+                <input type="checkbox" name="color" value="white">
+                <span class="swatch swatch-white" aria-hidden="true"></span>
+                <span>White</span>
+              </label>
+              <label class="filter-option">
+                <input type="checkbox" name="color" value="blue" checked>
+                <span class="swatch swatch-blue" aria-hidden="true"></span>
+                <span>Blue</span>
+              </label>
+              <label class="filter-option">
+                <input type="checkbox" name="color" value="beige">
+                <span class="swatch swatch-beige" aria-hidden="true"></span>
+                <span>Beige</span>
+              </label>
+            </fieldset>
+
+            <fieldset class="filter-group">
+              <legend>Size</legend>
+              <div class="size-pills-filter">
+                <label class="size-pill">
+                  <input type="checkbox" name="size" value="s">
+                  <span>S</span>
+                </label>
+                <label class="size-pill">
+                  <input type="checkbox" name="size" value="m" checked>
+                  <span>M</span>
+                </label>
+                <label class="size-pill">
+                  <input type="checkbox" name="size" value="l">
+                  <span>L</span>
+                </label>
+                <label class="size-pill">
+                  <input type="checkbox" name="size" value="xl">
+                  <span>XL</span>
+                </label>
+              </div>
+            </fieldset>
+          </form>
+        </aside>
+
+        <!-- Main Shop Column -->
+        <div class="shop-main">
+          <!-- Category Quick Cards -->
+          <section id="categories" class="categories-section" aria-labelledby="categories-heading">
+            <h2 id="categories-heading" class="sr-only">Shop by Category</h2>
+            <div class="categories-grid">
+              <a href="#products" class="category-card">
+                <img src="images/cat-men.svg" alt="Men's casual shirts and jackets collection">
+                <div class="category-meta">
+                  <h3>Men</h3>
+                  <span>48 Styles</span>
+                </div>
+              </a>
+              <a href="#products" class="category-card">
+                <img src="images/cat-women.jpg" alt="Women's blazers, dresses, and knitwear collection">
+                <div class="category-meta">
+                  <h3>Women</h3>
+                  <span>64 Styles</span>
+                </div>
+              </a>
+              <a href="#products" class="category-card">
+                <img src="images/cat-accessories.svg" alt="Minimalist watches, sunglasses, and leather accessories">
+                <div class="category-meta">
+                  <h3>Accessories</h3>
+                  <span>32 Styles</span>
+                </div>
+              </a>
+            </div>
+          </section>
+
+          <!-- Product Grid -->
+          <section id="products" class="products-section" aria-labelledby="products-heading">
+            <div class="section-header">
+              <div>
+                <h2 id="products-heading">Trending Now</h2>
+                <p class="section-sub">Curated everyday essentials &mdash; Free delivery across India on orders over &#8377;999</p>
+              </div>
+              <span class="results-count">Showing 8 of 144 items</span>
+            </div>
+
+            <div class="products-grid">
+              <!-- Product 1 -->
+              <article class="product-card">
+                <div class="product-media">
+                  <img src="images/prod-linen-shirt.jpg" alt="Men's Sand Linen Casual Button-Down Shirt">
+                  <span class="product-badge badge-sale">-25%</span>
+                </div>
+                <div class="product-body">
+                  <span class="product-cat">Men</span>
+                  <h3 class="product-title">Sand Linen Casual Shirt</h3>
+                  <div class="product-rating" aria-label="Rated 4.8 out of 5">
+                    <span class="stars" aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+                    <span>(4.8)</span>
+                  </div>
+                  <div class="product-price">
+                    <span class="price-current">&#8377;1,499</span>
+                    <del class="price-old">&#8377;1,999</del>
+                  </div>
+                  <a href="#featured-detail" class="btn-add-cart">Add to Cart</a>
+                </div>
+              </article>
+
+              <!-- Product 2 -->
+              <article class="product-card">
+                <div class="product-media">
+                  <img src="images/prod-denim-jacket.jpg" alt="Classic Washed Indigo Denim Jacket">
+                  <span class="product-badge badge-new">New</span>
+                </div>
+                <div class="product-body">
+                  <span class="product-cat">Men</span>
+                  <h3 class="product-title">Classic Indigo Denim Jacket</h3>
+                  <div class="product-rating" aria-label="Rated 4.9 out of 5">
+                    <span class="stars" aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+                    <span>(4.9)</span>
+                  </div>
+                  <div class="product-price">
+                    <span class="price-current">&#8377;2,999</span>
+                    <del class="price-old">&#8377;3,999</del>
+                  </div>
+                  <a href="#featured-detail" class="btn-add-cart">Add to Cart</a>
+                </div>
+              </article>
+
+              <!-- Product 3 -->
+              <article class="product-card">
+                <div class="product-media">
+                  <img src="images/prod-midi-dress.jpg" alt="Terracotta Cotton Summer Midi Dress">
+                  <span class="product-badge badge-sale">-29%</span>
+                </div>
+                <div class="product-body">
+                  <span class="product-cat">Women</span>
+                  <h3 class="product-title">Terracotta Cotton Midi Dress</h3>
+                  <div class="product-rating" aria-label="Rated 4.9 out of 5">
+                    <span class="stars" aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+                    <span>(4.9)</span>
+                  </div>
+                  <div class="product-price">
+                    <span class="price-current">&#8377;2,499</span>
+                    <del class="price-old">&#8377;3,499</del>
+                  </div>
+                  <a href="#featured-detail" class="btn-add-cart">Add to Cart</a>
+                </div>
+              </article>
+
+              <!-- Product 4 -->
+              <article class="product-card">
+                <div class="product-media">
+                  <img src="images/prod-leather-tote.svg" alt="Cognac Structured Leather Tote Bag">
+                  <span class="product-badge badge-hot">Bestseller</span>
+                </div>
+                <div class="product-body">
+                  <span class="product-cat">Accessories</span>
+                  <h3 class="product-title">Cognac Leather Work Tote</h3>
+                  <div class="product-rating" aria-label="Rated 4.7 out of 5">
+                    <span class="stars" aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9734;</span>
+                    <span>(4.7)</span>
+                  </div>
+                  <div class="product-price">
+                    <span class="price-current">&#8377;3,299</span>
+                    <del class="price-old">&#8377;4,499</del>
+                  </div>
+                  <a href="#featured-detail" class="btn-add-cart">Add to Cart</a>
+                </div>
+              </article>
+
+              <!-- Product 5 -->
+              <article class="product-card">
+                <div class="product-media">
+                  <img src="images/prod-knit-sweater.jpg" alt="Charcoal Ribbed Knit Crewneck Sweater">
+                </div>
+                <div class="product-body">
+                  <span class="product-cat">Women</span>
+                  <h3 class="product-title">Charcoal Ribbed Knit Sweater</h3>
+                  <div class="product-rating" aria-label="Rated 4.6 out of 5">
+                    <span class="stars" aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9734;</span>
+                    <span>(4.6)</span>
+                  </div>
+                  <div class="product-price">
+                    <span class="price-current">&#8377;1,799</span>
+                    <del class="price-old">&#8377;2,499</del>
+                  </div>
+                  <a href="#featured-detail" class="btn-add-cart">Add to Cart</a>
+                </div>
+              </article>
+
+              <!-- Product 6 -->
+              <article class="product-card">
+                <div class="product-media">
+                  <img src="images/prod-chino-trousers.svg" alt="Tailored Khaki Cotton Chino Trousers">
+                  <span class="product-badge badge-sale">-20%</span>
+                </div>
+                <div class="product-body">
+                  <span class="product-cat">Men</span>
+                  <h3 class="product-title">Tailored Khaki Chinos</h3>
+                  <div class="product-rating" aria-label="Rated 4.7 out of 5">
+                    <span class="stars" aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9734;</span>
+                    <span>(4.7)</span>
+                  </div>
+                  <div class="product-price">
+                    <span class="price-current">&#8377;1,599</span>
+                    <del class="price-old">&#8377;1,999</del>
+                  </div>
+                  <a href="#featured-detail" class="btn-add-cart">Add to Cart</a>
+                </div>
+              </article>
+
+              <!-- Product 7 -->
+              <article class="product-card">
+                <div class="product-media">
+                  <img src="images/prod-watch.svg" alt="Minimalist Steel &amp; Black Leather Analog Watch">
+                  <span class="product-badge badge-new">Limited</span>
+                </div>
+                <div class="product-body">
+                  <span class="product-cat">Accessories</span>
+                  <h3 class="product-title">Minimalist Analog Watch</h3>
+                  <div class="product-rating" aria-label="Rated 4.9 out of 5">
+                    <span class="stars" aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+                    <span>(4.9)</span>
+                  </div>
+                  <div class="product-price">
+                    <span class="price-current">&#8377;3,999</span>
+                    <del class="price-old">&#8377;5,499</del>
+                  </div>
+                  <a href="#featured-detail" class="btn-add-cart">Add to Cart</a>
+                </div>
+              </article>
+
+              <!-- Product 8 -->
+              <article class="product-card">
+                <div class="product-media">
+                  <img src="images/prod-sneakers.svg" alt="Crisp White Leather Low-Top Sneakers">
+                </div>
+                <div class="product-body">
+                  <span class="product-cat">Accessories</span>
+                  <h3 class="product-title">Classic White Low Sneakers</h3>
+                  <div class="product-rating" aria-label="Rated 4.8 out of 5">
+                    <span class="stars" aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+                    <span>(4.8)</span>
+                  </div>
+                  <div class="product-price">
+                    <span class="price-current">&#8377;2,199</span>
+                    <del class="price-old">&#8377;2,999</del>
+                  </div>
+                  <a href="#featured-detail" class="btn-add-cart">Add to Cart</a>
+                </div>
+              </article>
+            </div>
+          </section>
+
+          <!-- Product Detail Spotlight Layout with Add-to-Cart UI -->
+          <section id="featured-detail" class="product-detail-card" aria-labelledby="detail-heading">
+            <div class="detail-gallery">
+              <img src="images/prod-midi-dress.jpg" alt="Terracotta Cotton Midi Dress front studio view">
+            </div>
+            <div class="detail-info">
+              <p class="detail-breadcrumb">Home / Women / Dresses</p>
+              <h2 id="detail-heading">Terracotta Cotton Midi Dress</h2>
+              <div class="detail-rating">
+                <span class="stars" aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+                <span>4.9 (128 verified reviews)</span>
+              </div>
+
+              <div class="detail-pricing">
+                <span class="detail-price">&#8377;2,499</span>
+                <del class="detail-mrp">&#8377;3,499</del>
+                <span class="detail-discount">29% OFF</span>
+              </div>
+              <p class="tax-note">Inclusive of all taxes &bull; Free express delivery across India above &#8377;999</p>
+
+              <form class="detail-form" action="#featured-detail" method="get">
+                <fieldset class="detail-fieldset">
+                  <legend>Select Size</legend>
+                  <div class="detail-sizes">
+                    <label class="detail-size-option">
+                      <input type="radio" name="detail-size" value="XS">
+                      <span>XS</span>
+                    </label>
+                    <label class="detail-size-option">
+                      <input type="radio" name="detail-size" value="S">
+                      <span>S</span>
+                    </label>
+                    <label class="detail-size-option">
+                      <input type="radio" name="detail-size" value="M" checked>
+                      <span>M</span>
+                    </label>
+                    <label class="detail-size-option">
+                      <input type="radio" name="detail-size" value="L">
+                      <span>L</span>
+                    </label>
+                    <label class="detail-size-option">
+                      <input type="radio" name="detail-size" value="XL">
+                      <span>XL</span>
+                    </label>
+                  </div>
+                </fieldset>
+
+                <div class="detail-actions">
+                  <div class="qty-group">
+                    <label for="detail-qty">Qty</label>
+                    <input id="detail-qty" name="qty" type="number" min="1" max="10" value="1" required>
+                  </div>
+                  <button type="submit" class="btn-primary-cart">Add to Bag &mdash; &#8377;2,499</button>
+                </div>
+              </form>
+
+              <ul class="detail-features">
+                <li>100% breathable handloom cotton tailored for Indian summers</li>
+                <li>Side pockets &amp; adjustable waist tie for an effortless fit</li>
+                <li>Easy 15-day exchange &amp; Cash on Delivery (COD) available</li>
+              </ul>
+            </div>
+          </section>
+        </div>
+      </div>
+    </section>
+
+    <!-- Customer Testimonials -->
+    <section id="reviews" class="testimonials-section" aria-labelledby="reviews-heading">
+      <div class="container">
+        <div class="testimonials-wrapper">
+          <h2 id="reviews-heading" class="section-center-title">What Our Customers Say</h2>
+          <div class="testimonials-grid">
+            <article class="testimonial-card">
+              <img src="images/avatar-ananya.svg" alt="Portrait of Ananya R." class="testimonial-avatar">
+              <h3>Ananya R.</h3>
+              <p class="testimonial-quote">
+                &ldquo;Absolutely love the linen quality and fast delivery to Bengaluru! Best prices under &#8377;2,500.&rdquo;
+              </p>
+            </article>
+
+            <article class="testimonial-card">
+              <img src="images/avatar-rohan.svg" alt="Portrait of Rohan K." class="testimonial-avatar">
+              <h3>Rohan K.</h3>
+              <p class="testimonial-quote">
+                &ldquo;Great selection and amazing deals. Grabbed the indigo jacket during the flash sale &mdash; total steal!&rdquo;
+              </p>
+            </article>
+
+            <article class="testimonial-card">
+              <img src="images/avatar-sophia.svg" alt="Portrait of Sophia L." class="testimonial-avatar">
+              <h3>Sophia L.</h3>
+              <p class="testimonial-quote">
+                &ldquo;Customer service was super helpful with size exchange and free shipping. Will definitely shop again.&rdquo;
+              </p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Newsletter Sign-up Banner -->
+    <section id="newsletter" class="newsletter-section" aria-labelledby="newsletter-heading">
+      <div class="container">
+        <div class="newsletter-banner">
+          <h2 id="newsletter-heading">Stay in the Loop!</h2>
+          <p>Sign up for exclusive offers, early flash-sale access, and &#8377;300 off your first order.</p>
+          <form class="newsletter-form" action="#newsletter" method="get">
+            <label for="newsletter-email" class="sr-only">Your email address</label>
+            <input
+              id="newsletter-email"
+              name="email"
+              type="email"
+              placeholder="Your email address"
+              required
+            >
+            <button type="submit" class="btn-subscribe">Subscribe</button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-col">
+        <h3>Account</h3>
+        <ul>
+          <li><a href="#newsletter">Login</a></li>
+          <li><a href="#newsletter">Register</a></li>
+          <li><a href="#products">Order History</a></li>
+          <li><a href="#featured-detail">Wishlist</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h3>Help</h3>
+        <ul>
+          <li><a href="#newsletter">Contact Us</a></li>
+          <li><a href="#featured-detail">Free Shipping over &#8377;999</a></li>
+          <li><a href="#featured-detail">15-Day Returns</a></li>
+          <li><a href="#reviews">FAQs</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h3>Policies</h3>
+        <ul>
+          <li><a href="#main-content">Privacy Policy</a></li>
+          <li><a href="#main-content">Terms of Service</a></li>
+          <li><a href="#main-content">Cookie Policy</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h3>Follow Us</h3>
+        <ul class="social-links">
+          <li>
+            <a href="#main-content" aria-label="Fashionista on Instagram">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+              </svg>
+            </a>
+          </li>
+          <li>
+            <a href="#main-content" aria-label="Fashionista on Facebook">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path>
+              </svg>
+            </a>
+          </li>
+          <li>
+            <a href="#main-content" aria-label="Fashionista on X (Twitter)">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M23 3a10.9 10.9 0 0 1-3.14 1.53 4.48 4.48 0 0 0-7.86 3v1A10.66 10.66 0 0 1 3 4s-4 9 5 13a11.64 11.64 0 0 1-7 2c9 5 20 0 20-11.5a4.5 4.5 0 0 0-.08-.83A7.72 7.72 0 0 0 23 3z"></path>
+              </svg>
+            </a>
+          </li>
+          <li>
+            <a href="#main-content" aria-label="Fashionista on Pinterest">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="10"></circle>
+                <path d="M8 20l4-9"></path>
+                <path d="M10.7 14c.437 1.263 1.43 2 2.55 2c2.071 0 3.75-1.554 3.75-4a5 5 0 1 0-9.7 1.7"></path>
+              </svg>
+            </a>
+          </li>
+        </ul>
+      </div>
+
+      <div class="footer-copy">
+        <p>&copy; 2026 Fashionista. All rights reserved. Prices in INR (&#8377;).</p>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

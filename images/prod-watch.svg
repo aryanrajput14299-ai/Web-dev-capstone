@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600">
+  <rect width="600" height="600" fill="#f6f5f3"/>
+  <ellipse cx="300" cy="510" rx="95" ry="16" fill="#e2ded8"/>
+  <rect x="256" y="75" width="88" height="145" rx="12" fill="#202228"/>
+  <rect x="256" y="380" width="88" height="145" rx="12" fill="#202228"/>
+  <circle cx="300" cy="300" r="108" fill="#b4bac2"/>
+  <circle cx="300" cy="300" r="96" fill="#ffffff"/>
+  <circle cx="300" cy="300" r="84" fill="none" stroke="#e2e5ea" stroke-width="2"/>
+  <line x1="300" y1="224" x2="300" y2="238" stroke="#222" stroke-width="4" stroke-linecap="round"/>
+  <line x1="300" y1="362" x2="300" y2="376" stroke="#222" stroke-width="4" stroke-linecap="round"/>
+  <line x1="224" y1="300" x2="238" y2="300" stroke="#222" stroke-width="4" stroke-linecap="round"/>
+  <line x1="362" y1="300" x2="376" y2="300" stroke="#222" stroke-width="4" stroke-linecap="round"/>
+  <line x1="300" y1="300" x2="300" y2="242" stroke="#18181b" stroke-width="6" stroke-linecap="round"/>
+  <line x1="300" y1="300" x2="346" y2="324" stroke="#18181b" stroke-width="4" stroke-linecap="round"/>
+  <line x1="300" y1="300" x2="262" y2="338" stroke="#ff4b4b" stroke-width="2.5" stroke-linecap="round"/>
+  <circle cx="300" cy="300" r="7" fill="#18181b"/>
+  <rect x="406" y="286" width="14" height="28" rx="4" fill="#8b929c"/>
+</svg>
